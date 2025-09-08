@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz cumpleaños :3 ! ❤️</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 2s;
+        }
+
+        h1 {
+            color: #ff6b6b;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: red;
+            animation: float 5s infinite ease-in-out;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: transform 0.3s;
+        }
+
+        #musicBtn {
+            background: #6b5b95;
+        }
+
+        .button:hover {
+            transform: scale(1.1);
+        }
+
+        .hidden {
+            display: none;
+            animation: fadeIn 1s;
+        }
+
+        .show {
+            display: block;
+        }
+
+        /* Efecto de confeti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0.7;
+            animation: confettiFall 5s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        /* Reproductor de YouTube oculto */
+        #ytMusic {
+            position: absolute;
+            left: -9999px;
+            width: 0;
+            height: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>¡Feliz cumpleaños! ❤️</h1>
+        <p>Hola querida cumpleañera...,</p>
+        <p>Hoy no es un día cualquiera, tampoco una simple fecha y aunque dure solamente 24h lo que en verdad es valioso es haber vuelto a nacer por haber cumplido un añito mas de vida.</p>
+        <p>y estar agradecido con Dios de estar con salud y vida con todos los seres queridos que nos rodean. ¡Te mereces lo mejor del mundo! (aunque te hagan enojar o bueno no sea yo ajsjasj broma)</p>
+        <p>disfruta de tu día y siempre por el camino del bien y tampoco por el mas facil, tu puedes confio en ti y a pesar de la distancia tienes mi apoyo</p>
+        <p><strong>De: Samuel</strong> 😊</p>
+        
+        <!-- Botón de música -->
+        <button id="musicBtn" class="button">🎵 Reproducir Música</button>
+        
+        <!-- Botón de sorpresa -->
+        <button class="button" id="surpriseBtn">¡Haz clic para una sorpresa!</button>
+        
+        <div id="surprise" class="hidden">
+            <p>🎉 ¡Te quiero, muy pronto sabras la letra hasta entonces te vere en diciembre❤️! 🎉</p>
+            <img src="imagen.png" alt="Tambien esta feliz" style="width: 200px; border-radius: 10px; margin-top: 15px;">
+        </div>
+        
+        <!-- Reproductor de YouTube oculto - ENLACE CORREGIDO -->
+        <iframe 
+            id="ytMusic" 
+            src="https://www.youtube.com/embed/ewyA7w5bVhs?enablejsapi=1&autoplay=0&loop=1&playlist=ewyA7w5bVhs" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <!-- Corazones flotantes -->
+    <div class="heart" style="top: 10%; left: 20%;">❤️</div>
+    <div class="heart" style="top: 70%; left: 80%;">❤️</div>
+    <div class="heart" style="top: 30%; left: 50%;">❤️</div>
+
+    <!-- Confeti (se genera con JS) -->
+    <div id="confetti-container"></div>
+
+    <script>
+        // Control del botón de música
+        const musicBtn = document.getElementById('musicBtn');
+        const ytMusic = document.getElementById('ytMusic');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                // Pausar música
+                ytMusic.src = ytMusic.src.replace("&autoplay=1", "&autoplay=0");
+                musicBtn.textContent = '🎵 Reproducir Música';
+            } else {
+                // Reproducir música
+                ytMusic.src = ytMusic.src.replace("&autoplay=0", "&autoplay=1");
+                musicBtn.textContent = '❚❚ Pausar Música';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Mostrar sorpresa al hacer clic
+        document.getElementById('surpriseBtn').addEventListener('click', function() {
+            document.getElementById('surprise').classList.toggle('show');
+            
+            // Crear confeti
+            const colors = ['#f00', '#0f0', '#00f', '#ff0', '#f0f'];
+            const container = document.getElementById('confetti-container');
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                container.appendChild(confetti);
+                
+                // Eliminar confeti después de la animación
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
